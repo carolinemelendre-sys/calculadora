@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Calculadora Gatinhas de Laço (GRANDE) 🎀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #ffc0cb 0%, #ffb3c6 50%, #ff9eb5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "🌸🎀🐱🌸🎀🐱🌸🎀🐱";
+            position: absolute;
+            font-size: 5rem; /* maior */
+            color: rgba(255, 255, 255, 0.15);
+            white-space: nowrap;
+            width: 200%;
+            top: 10%;
+            left: -20%;
+            transform: rotate(-5deg);
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 70px 70px 80px 80px; /* maior */
+            padding: 30px 25px 35px 25px; /* maior */
+            box-shadow: 0 25px 35px rgba(255, 105, 180, 0.3),
+                        0 0 0 4px #fff9 inset,
+                        0 0 0 10px #ffb7c5 inset;
+        }
+
+        .calculadora {
+            width: 500px; /* aumentado de 380px */
+            background: #ffe4e9;
+            border-radius: 70px; /* maior */
+            padding: 60px 25px 25px 25px; /* mais espaço em cima */
+            box-shadow: 0 18px 0 #d47a8c, 
+                        0 20px 30px rgba(212, 122, 140, 0.4),
+                        inset 0 -3px 8px rgba(255, 255, 255, 0.8),
+                        inset 0 3px 5px rgba(255, 255, 255, 0.9);
+            border: 3px solid #ffb0bb;
+            position: relative;
+        }
+
+        /* Laço branco fofo - maior */
+        .laco-branco {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 6px 6px rgba(255, 105, 180, 0.3));
+            z-index: 20;
+        }
+
+        .laco-left, .laco-right {
+            width: 60px; /* aumentado */
+            height: 60px;
+            background: white;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            box-shadow: 0 5px 0 #ffb7c5, 0 8px 12px rgba(255, 192, 203, 0.4);
+            position: relative;
+        }
+
+        .laco-right {
+            transform: rotate(45deg);
+            border-radius: 50% 50% 50% 0;
+            margin-left: -8px;
+        }
+
+        .laco-center {
+            width: 40px; /* aumentado */
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 0 #ffb7c5, 0 8px 12px rgba(255, 192, 203, 0.4);
+            z-index: 21;
+        }
+
+        .laco-left::before, .laco-right::before {
+            content: "";
+            position: absolute;
+            width: 30px; /* aumentado */
+            height: 45px;
+            background: white;
+            border-radius: 40% 40% 20% 20%;
+            top: -22px;
+            left: 15px;
+            transform: rotate(45deg);
+            box-shadow: 0 5px 0 #ffb7c5;
+        }
+
+        .laco-right::before {
+            transform: rotate(-45deg);
+            left: 10px;
+        }
+
+        .laco-brilho {
+            position: absolute;
+            width: 12px; /* maior */
+            height: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            top: 12px;
+            left: 12px;
+        }
+
+        /* Gatinhas de laço - maiores */
+        .gatinhas-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px; /* maior */
+            margin: 15px 0 25px 0;
+        }
+
+        .gatinha {
+            position: relative;
+            width: 100px; /* aumentado de 70px */
+            height: 100px;
+            background: #fff0f5;
+            border-radius: 50%;
+            box-shadow: 0 6px 0 #d47a8c, 0 10px 15px rgba(212, 122, 140, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orelha-esq, .orelha-dir {
+            position: absolute;
+            top: -12px;
+            width: 28px; /* maior */
+            height: 28px;
+            background: #fff0f5;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(20deg);
+            box-shadow: 0 -3px 0 #d47a8c;
+        }
+        .orelha-esq {
+            left: 8px;
+            transform: rotate(-20deg);
+        }
+        .orelha-dir {
+            right: 8px;
+            transform: rotate(20deg);
+        }
+        .orelha-esq::after, .orelha-dir::after {
+            content: "";
+            position: absolute;
+            bottom: 4px;
+            left: 6px;
+            width: 14px; /* maior */
+            height: 14px;
+            background: #ffb7c5;
+            border-radius: 50%;
+        }
+
+        .olhinhos {
+            display: flex;
+            gap: 15px; /* maior */
+            margin-top: 15px;
+        }
+        .olhinho {
+            width: 12px; /* maior */
+            height: 14px;
+            background: #4a2b2b;
+            border-radius: 50%;
+        }
+        .nariz {
+            width: 14px; /* maior */
+            height: 8px;
+            background: #ff9eb5;
+            border-radius: 40% 40% 50% 50%;
+            margin-top: 8px;
+        }
+        .bigodes-gato {
+            display: flex;
+            gap: 20px; /* maior */
+            font-size: 1.8rem; /* maior */
+            color: #b35f7a;
+            line-height: 0.5;
+            margin-top: 5px;
+        }
+
+        .laco-gatinha {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            z-index: 5;
+        }
+        .laco-gatinha div {
+            width: 22px; /* maior */
+            height: 22px;
+            background: #ffb5cc;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            box-shadow: 0 3px 0 #b16f86;
+        }
+        .laco-gatinha div:last-child {
+            transform: rotate(45deg);
+            border-radius: 50% 50% 50% 0;
+        }
+        .laco-gatinha span {
+            position: absolute;
+            width: 16px; /* maior */
+            height: 16px;
+            background: #ffb5cc;
+            border-radius: 50%;
+            top: 3px;
+            left: 14px;
+            box-shadow: 0 3px 0 #b16f86;
+        }
+
+        .florzinha {
+            font-size: 3.5rem; /* maior */
+            filter: drop-shadow(0 6px 3px rgba(255, 105, 180, 0.3));
+            animation: flutuar 2s infinite alternate;
+            margin-left: 10px;
+        }
+
+        @keyframes flutuar {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .display-container {
+            background: #ffd9e2;
+            border-radius: 50px; /* maior */
+            padding: 12px 20px; /* maior */
+            margin: 20px 0 20px 0;
+            border: 4px solid #ffb0c0;
+            box-shadow: inset 0 0 0 3px #ffeef2, inset 0 5px 8px #f8a5b9, 0 8px 0 #bf7a8a;
+        }
+
+        #display {
+            width: 100%;
+            height: 90px; /* maior */
+            background: #ffeef2;
+            border: none;
+            border-radius: 40px; /* maior */
+            font-size: 3rem; /* maior */
+            text-align: right;
+            padding: 0 25px;
+            color: #a1445e;
+            font-weight: bold;
+            box-shadow: inset 0 3px 10px #ffb7c5;
+            outline: none;
+        }
+
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px; /* maior */
+            margin-top: 25px;
+        }
+
+        .btn {
+            background: #ffe0e8;
+            border: none;
+            border-radius: 60% 60% 50% 50% / 50% 50% 60% 60%;
+            aspect-ratio: 1 / 1;
+            font-size: 2.5rem; /* maior */
+            font-weight: 600;
+            color: #b35f7a;
+            box-shadow: 0 8px 0 #c27e93, 
+                        0 10px 15px rgba(170, 100, 120, 0.3),
+                        inset 0 -3px 6px #ffd0dc;
+            cursor: pointer;
+            transition: 0.06s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-3px);
+            border: 2px solid #ffc0cb;
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #c27e93;
+        }
+
+        .zero {
+            grid-column: span 2;
+            aspect-ratio: 2 / 1;
+            border-radius: 90px; /* maior */
+        }
+
+        .operador {
+            background: #ffb5cc;
+            color: white;
+            box-shadow: 0 8px 0 #b16f86;
+            font-size: 2.8rem;
+        }
+
+        .igual {
+            background: #ff90b5;
+            color: white;
+            box-shadow: 0 8px 0 #b3476a;
+            font-size: 3.2rem;
+        }
+
+        .limpar {
+            background: #ffc2d9;
+            color: #b3456a;
+            font-size: 2.3rem;
+        }
+
+        .patinha-left, .patinha-right {
+            font-size: 2.5rem; /* maior */
+            opacity: 0.3;
+            position: absolute;
+            bottom: 8px;
+            color: #b24b6b;
+        }
+        .patinha-left { left: 20px; }
+        .patinha-right { right: 20px; transform: rotate(-10deg); }
+
+        .rodape-laco {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 2.2rem; /* maior */
+            color: #b34b6b;
+            letter-spacing: 5px;
+        }
+
+        .historico {
+            background: #ffe4ec;
+            border-radius: 40px; /* maior */
+            padding: 12px 20px; /* maior */
+            margin-top: 15px;
+            font-size: 1.3rem; /* maior */
+            color: #a53f5e;
+            border: 3px dashed #ffa5bc;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculadora">
+            <!-- Laço branco fofo GRANDE -->
+            <div class="laco-branco">
+                <div class="laco-left">
+                    <div class="laco-brilho"></div>
+                </div>
+                <div class="laco-center">
+                    <div class="laco-brilho" style="top: 8px; left: 8px;"></div>
+                </div>
+                <div class="laco-right">
+                    <div class="laco-brilho" style="top: 12px; left: 22px;"></div>
+                </div>
+            </div>
+
+            <!-- Gatinhas de laço GRANDES -->
+            <div class="gatinhas-container">
+                <!-- Gatinha 1 -->
+                <div class="gatinha">
+                    <div class="orelha-esq"></div>
+                    <div class="orelha-dir"></div>
+                    <div class="laco-gatinha">
+                        <div></div>
+                        <div></div>
+                        <span></span>
+                    </div>
+                    <div class="olhinhos">
+                        <div class="olhinho"></div>
+                        <div class="olhinho"></div>
+                    </div>
+                    <div class="nariz"></div>
+                    <div class="bigodes-gato">
+                        <span>〰️</span>
+                        <span>〰️</span>
+                    </div>
+                </div>
+
+                <!-- Gatinha 2 -->
+                <div class="gatinha">
+                    <div class="orelha-esq"></div>
+                    <div class="orelha-dir"></div>
+                    <div class="laco-gatinha">
+                        <div></div>
+                        <div></div>
+                        <span></span>
+                    </div>
+                    <div class="olhinhos">
+                        <div class="olhinho"></div>
+                        <div class="olhinho"></div>
+                    </div>
+                    <div class="nariz"></div>
+                    <div class="bigodes-gato">
+                        <span>〰️</span>
+                        <span>〰️</span>
+                    </div>
+                </div>
+
+                <!-- Florzinha GRANDE ao lado -->
+                <div class="florzinha">🌸</div>
+            </div>
+
+            <!-- visor GRANDE -->
+            <div class="display-container">
+                <input type="text" id="display" readonly placeholder="0" value="0">
+            </div>
+
+            <!-- botoes GRANDES -->
+            <div class="botoes">
+                <button class="btn limpar" onclick="limparTudo()">C</button>
+                <button class="btn limpar" onclick="apagarUltimo()">⌫</button>
+                <button class="btn operador" onclick="inserirOperador('%')">%</button>
+                <button class="btn operador" onclick="inserirOperador('/')">/</button>
+
+                <button class="btn" onclick="inserirNumero('7')">7</button>
+                <button class="btn" onclick="inserirNumero('8')">8</button>
+                <button class="btn" onclick="inserirNumero('9')">9</button>
+                <button class="btn operador" onclick="inserirOperador('*')">×</button>
+
+                <button class="btn" onclick="inserirNumero('4')">4</button>
+                <button class="btn" onclick="inserirNumero('5')">5</button>
+                <button class="btn" onclick="inserirNumero('6')">6</button>
+                <button class="btn operador" onclick="inserirOperador('-')">−</button>
+
+                <button class="btn" onclick="inserirNumero('1')">1</button>
+                <button class="btn" onclick="inserirNumero('2')">2</button>
+                <button class="btn" onclick="inserirNumero('3')">3</button>
+                <button class="btn operador" onclick="inserirOperador('+')">+</button>
+
+                <button class="btn zero" onclick="inserirNumero('0')">0</button>
+                <button class="btn" onclick="inserirPonto()">.</button>
+                <button class="btn igual" onclick="calcularResultado()">=</button>
+            </div>
+
+            <!-- historico GRANDE -->
+            <div class="historico" id="historico">🎀 0 🐱</div>
+
+            <div class="rodape-laco">
+                <span>🐱</span> <span>🎀</span> <span>🌸</span>
+            </div>
+            <span class="patinha-left">🐾</span>
+            <span class="patinha-right">🐾</span>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        const historico = document.getElementById('historico');
+        let expressao = '';
+        let resultadoMostrado = false;
+
+        function atualizarDisplay() {
+            if (expressao === '') {
+                display.value = '0';
+            } else {
+                display.value = expressao;
+            }
+        }
+
+        function atualizarHistorico(texto) {
+            historico.innerText = `🎀 ${texto} 🐱`;
+        }
+
+        function inserirNumero(num) {
+            if (resultadoMostrado) {
+                expressao = num;
+                resultadoMostrado = false;
+            } else {
+                if (expressao === '0') {
+                    expressao = num;
+                } else {
+                    expressao += num;
+                }
+            }
+            atualizarDisplay();
+            atualizarHistorico(expressao);
+        }
+
+        function inserirOperador(op) {
+            if (resultadoMostrado) {
+                if (display.value !== '0' && display.value !== 'Erro') {
+                    expressao = display.value + op;
+                } else {
+                    expressao = '0' + op;
+                }
+                resultadoMostrado = false;
+            } else {
+                if (expressao === '' || expressao === '0') {
+                    expressao = '0' + op;
+                } else {
+                    const ultimoChar = expressao.slice(-1);
+                    if (['+', '-', '*', '/', '%'].includes(ultimoChar)) {
+                        expressao = expressao.slice(0, -1) + op;
+                    } else {
+                        expressao += op;
+                    }
+                }
+            }
+            atualizarDisplay();
+            atualizarHistorico(expressao);
+        }
+
+        function inserirPonto() {
+            if (resultadoMostrado) {
+                expressao = '0.';
+                resultadoMostrado = false;
+                atualizarDisplay();
+                atualizarHistorico(expressao);
+                return;
+            }
+
+            const partes = expressao.split(/[\+\-\*\/%]/);
+            const ultimoNumero = partes[partes.length - 1];
+
+            if (!ultimoNumero.includes('.')) {
+                if (ultimoNumero === '') {
+                    expressao += '0.';
+                } else {
+                    expressao += '.';
+                }
+            }
+            atualizarDisplay();
+            atualizarHistorico(expressao);
+        }
+
+        function apagarUltimo() {
+            if (resultadoMostrado) {
+                expressao = '';
+                resultadoMostrado = false;
+            } else {
+                expressao = expressao.slice(0, -1);
+            }
+            atualizarDisplay();
+            atualizarHistorico(expressao || '0');
+        }
+
+        function limparTudo() {
+            expressao = '';
+            resultadoMostrado = false;
+            atualizarDisplay();
+            atualizarHistorico('0');
+        }
+
+        function calcularResultado() {
+            if (expressao === '') return;
+
+            try {
+                let expr = expressao;
+                
+                if (['+', '-', '*', '/', '%'].includes(expr.slice(-1))) {
+                    expr = expr.slice(0, -1);
+                }
+
+                if (expr === '') return;
+
+                expr = expr.replace(/×/g, '*').replace(/−/g, '-');
+
+                const resultado = Function('"use strict"; return (' + expr + ')')();
+                
+                let resultadoStr;
+                if (Number.isInteger(resultado)) {
+                    resultadoStr = resultado.toString();
+                } else {
+                    resultadoStr = resultado.toFixed(8).replace(/\.?0+$/, '');
+                }
+
+                display.value = resultadoStr;
+                atualizarHistorico(`${expressao} = ${resultadoStr}`);
+                expressao = resultadoStr;
+                resultadoMostrado = true;
+
+            } catch (e) {
+                display.value = 'Erro';
+                atualizarHistorico('😿 erro');
+                expressao = '';
+                resultadoMostrado = true;
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            
+            if (key >= '0' && key <= '9') {
+                inserirNumero(key);
+            } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                inserirOperador(key === '*' ? '*' : key === '-' ? '-' : key);
+            } else if (key === '%') {
+                inserirOperador('%');
+            } else if (key === '.') {
+                inserirPonto();
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault();
+                calcularResultado();
+            } else if (key === 'Backspace') {
+                apagarUltimo();
+            } else if (key === 'Escape') {
+                limparTudo();
+            }
+        });
+
+        atualizarDisplay();
+        atualizarHistorico('0');
+    </script>
+</body>
+</html>
